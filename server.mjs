@@ -70,39 +70,42 @@ async function buildBriefing() {
   if (cache.data && Date.now() - cache.at < CACHE_MS) return cache.data;
   const user = await gh('/user');
   const reposRaw = await gh('/user/repos?sort=updated&per_page=8&affiliation=owner');
-  const repos = [];
-  for (const r of reposRaw.slice(0, 8)) {
-    let pulls = [], issues = [];
-    try {
-      pulls = await gh(`/repos/${r.full_name}/pulls?state=open&per_page=5`);
-      const rawIssues = await gh(`/repos/${r.full_name}/issues?state=open&per_page=8`);
-      issues = rawIssues.filter((i) => !i.pull_request);
-    } catch (err) {
-      // A single repo can be empty or have issues disabled; keep the hearth burning.
-    }
-    const openPRs = pulls.length;
-    const openIssues = issues.length;
-    const verdict = verdictFor(r, openPRs, openIssues);
-    repos.push({
-      name: r.name,
-      full_name: r.full_name,
-      html_url: r.html_url,
-      description: r.description || 'A quiet little repository by the fire.',
-      language: r.language || 'Mystery',
-      stars: r.stargazers_count || 0,
-      forks: r.forks_count || 0,
-      updated_at: r.updated_at,
-      pushed_at: r.pushed_at,
-      openPRs,
-      openIssues,
-      pulls: pulls.slice(0, 3).map((p) => ({ title: p.title, url: p.html_url, draft: p.draft })),
-      issues: issues.slice(0, 3).map((i) => ({ title: i.title, url: i.html_url })),
-      verdict,
-      niceScore: niceScore(r, openPRs, openIssues),
-    });
-  }
-  let eventsRaw = [];
-  try { eventsRaw = await gh(`/users/${user.login}/events/public?per_page=30`); } catch {}
+  const [eventsRaw, repos] = await Promise.all([
+    gh(`/users/${user.login}/events/public?per_page=30`).catch(() => []),
+    Promise.all(reposRaw.slice(0, 8).map(async (r) => {
+      let pulls = [], issues = [];
+      try {
+        const [pullsRaw, issuesRaw] = await Promise.all([
+          gh(`/repos/${r.full_name}/pulls?state=open&per_page=5`),
+          gh(`/repos/${r.full_name}/issues?state=open&per_page=8`),
+        ]);
+        pulls = pullsRaw;
+        issues = issuesRaw.filter((i) => !i.pull_request);
+      } catch (err) {
+        // A single repo can be empty or have issues disabled; keep the hearth burning.
+      }
+      const openPRs = pulls.length;
+      const openIssues = issues.length;
+      const verdict = verdictFor(r, openPRs, openIssues);
+      return {
+        name: r.name,
+        full_name: r.full_name,
+        html_url: r.html_url,
+        description: r.description || 'A quiet little repository by the fire.',
+        language: r.language || 'Mystery',
+        stars: r.stargazers_count || 0,
+        forks: r.forks_count || 0,
+        updated_at: r.updated_at,
+        pushed_at: r.pushed_at,
+        openPRs,
+        openIssues,
+        pulls: pulls.slice(0, 3).map((p) => ({ title: p.title, url: p.html_url, draft: p.draft })),
+        issues: issues.slice(0, 3).map((i) => ({ title: i.title, url: i.html_url })),
+        verdict,
+        niceScore: niceScore(r, openPRs, openIssues),
+      };
+    })),
+  ]);
   const events = eventsRaw.slice(0, 10).map((e) => ({ ...eventLine(e), time: e.created_at, type: e.type }));
   const totalPRs = repos.reduce((s, r) => s + r.openPRs, 0);
   const totalIssues = repos.reduce((s, r) => s + r.openIssues, 0);
