@@ -90,6 +90,8 @@ main{max-width:1400px;margin:0 auto;padding:0 clamp(1rem,4vw,4rem) 3rem;position
 .ask-buttons{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.9rem}
 .chip{border:1px solid rgba(232,180,90,.45);background:rgba(232,180,90,.08);color:var(--cream);border-radius:999px;padding:.5rem .8rem;font-size:.8rem;cursor:pointer;transition:background .15s ease,transform .15s ease}
 .chip:hover,.chip.active{background:rgba(232,180,90,.22);transform:translateY(-1px)}
+.chip.cocoa{border-color:rgba(143,214,180,.5);background:rgba(143,214,180,.08)}
+.chip.cocoa:hover{background:rgba(143,214,180,.2)}
 .advice{background:rgba(0,0,0,.18);border-left:3px solid var(--gold);border-radius:0 14px 14px 0;padding:.9rem 1rem;margin:0;min-height:74px;color:#f4e9d2}
 .timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem;max-height:300px;overflow:auto}
 .timeline li{display:grid;grid-template-columns:32px 1fr auto;gap:.6rem;align-items:start;padding:.5rem .6rem;border-radius:12px;background:rgba(0,0,0,.12)}

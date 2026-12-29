@@ -23,6 +23,7 @@ function render(data) {
   $('stat-prs').textContent = data.stats.openPRs;
   $('stat-issues').textContent = data.stats.openIssues;
   $('stat-stars').textContent = data.stats.stars;
+  $('cocoa-count').textContent = data.cocoaCount || 0;
   $('advice').textContent = data.advice.attention;
   $('timeline').innerHTML = data.events.length ? data.events.map((e) => `<li><span class="t-icon">${e.icon}</span><div><strong>${esc(e.title)}</strong><small>${esc(e.detail)}</small></div><time>${esc(timeAgo(e.time))}</time></li>`).join('') : '<li><span class="t-icon">🕯️</span><div><strong>No recent public activity.</strong><small>The hearth is quiet tonight.</small></div></li>';
   $('repos').innerHTML = data.repos.map((r) => {
@@ -57,6 +58,16 @@ async function load() {
 
 $('refresh').addEventListener('click', load);
 $('retry').addEventListener('click', load);
+$('cocoa').addEventListener('click', async () => {
+  try {
+    const res = await fetch('/api/cocoa', { method: 'POST' });
+    const data = await res.json();
+    $('cocoa-count').textContent = data.count;
+    $('advice').textContent = `Cocoa break number ${data.count} recorded on the Sprite. The fire is warm, the logs are written, and the next commit can wait a minute.`;
+  } catch (err) {
+    $('advice').textContent = `The cocoa mug slipped: ${err.message}`;
+  }
+});
 $('ugly').addEventListener('click', () => {
   const on = document.body.classList.toggle('ugly');
   $('ugly').textContent = on ? '🕯️ Back to Cozy Mode' : '🧶 Ugly Sweater Mode';

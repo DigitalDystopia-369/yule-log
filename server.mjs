@@ -1,5 +1,5 @@
 import http from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { join, extname, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
@@ -8,6 +8,7 @@ const ROOT = fileURLToPath(new URL('.', import.meta.url));
 const PORT = Number(process.env.PORT || 8080);
 const CONNECTOR = process.env.GITHUB_CONNECTOR || 'http://sprite.internal/v1/gateway/github/I3oqxlY4EV6e8mC8F1-VUA';
 const CACHE_MS = 60_000;
+const COCOA_FILE = join(os.homedir(), 'yule-cocoa.json');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -19,6 +20,19 @@ const MIME = {
 };
 
 let cache = { at: 0, data: null };
+
+async function readCocoa() {
+  try {
+    const raw = JSON.parse(await readFile(COCOA_FILE, 'utf8'));
+    return Number.isFinite(raw.count) ? Math.max(0, Math.floor(raw.count)) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+async function writeCocoa(count) {
+  await writeFile(COCOA_FILE, JSON.stringify({ count, updatedAt: new Date().toISOString() }), 'utf8');
+}
 
 async function gh(path) {
   const res = await fetch(`${CONNECTOR}${path}`, {
@@ -155,8 +169,16 @@ const server = http.createServer(async (req, res) => {
     }
     if (url.pathname === '/api/briefing') {
       const data = await buildBriefing();
+      const cocoaCount = await readCocoa();
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
-      res.end(JSON.stringify(data));
+      res.end(JSON.stringify({ ...data, cocoaCount }));
+      return;
+    }
+    if (url.pathname === '/api/cocoa' && req.method === 'POST') {
+      const count = (await readCocoa()) + 1;
+      await writeCocoa(count);
+      res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
+      res.end(JSON.stringify({ count }));
       return;
     }
     if (url.pathname === '/api/advice') {
