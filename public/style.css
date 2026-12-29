@@ -105,6 +105,7 @@ main{max-width:1400px;margin:0 auto;padding:0 clamp(1rem,4vw,4rem) 3rem;position
 .contrib-card{display:flex;flex-direction:column;gap:.25rem;text-decoration:none;color:var(--cream);background:rgba(0,0,0,.16);border:1px solid var(--line);border-radius:14px;padding:.7rem .8rem;transition:border-color .15s ease,transform .15s ease}
 .contrib-card:hover{border-color:var(--gold);transform:translateY(-1px)}
 .contrib-repo{font-size:.7rem;color:var(--gold-2);letter-spacing:.02em}
+.contrib-badge{font-style:normal;font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;border:1px solid rgba(232,180,90,.4);border-radius:999px;padding:.05rem .35rem;margin-left:.3rem;color:var(--cream)}
 .contrib-card strong{font-size:.82rem;line-height:1.35;font-weight:600}
 .contrib-card small{font-size:.7rem;color:var(--muted)}
 .contrib-all{margin-left:auto;font-size:.75rem;color:var(--gold-2);text-decoration:none;white-space:nowrap;border:1px solid rgba(232,180,90,.35);border-radius:999px;padding:.25rem .65rem}

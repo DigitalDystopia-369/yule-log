@@ -134,15 +134,22 @@ async function buildBriefing() {
     })),
   ]);
   const events = eventsRaw.slice(0, 10).map((e) => ({ ...eventLine(e), time: e.created_at, type: e.type }));
-  const openContributions = (openPRsRaw.items || []).map((p) => ({
-    title: p.title,
-    number: p.number,
-    repo: (p.repository_url || '').split('/repos/')[1] || 'unknown/repo',
-    url: p.html_url,
-    updated_at: p.updated_at,
-    comments: p.comments || 0,
-    draft: Boolean(p.draft),
-  }));
+  const openContributions = (openPRsRaw.items || []).map((p) => {
+    const ageDays = Math.max(0, Math.floor((Date.now() - Date.parse(p.created_at || p.updated_at)) / 86_400_000));
+    const verdict = ageDays <= 2 ? 'Fresh' : ageDays <= 7 ? 'Waiting' : ageDays <= 14 ? 'Needs cocoa' : 'Coal watch';
+    return {
+      title: p.title,
+      number: p.number,
+      repo: (p.repository_url || '').split('/repos/')[1] || 'unknown/repo',
+      url: p.html_url,
+      created_at: p.created_at || p.updated_at,
+      updated_at: p.updated_at,
+      ageDays,
+      verdict,
+      comments: p.comments || 0,
+      draft: Boolean(p.draft),
+    };
+  });
   const totalPRs = repos.reduce((s, r) => s + r.openPRs, 0);
   const totalIssues = repos.reduce((s, r) => s + r.openIssues, 0);
   const totalStars = repos.reduce((s, r) => s + r.stars, 0);
