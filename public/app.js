@@ -19,6 +19,7 @@ function render(data) {
   $('profile-sub').innerHTML = `@${esc(data.profile.login)} · ${data.stats.repos} public repositories · <a href="${esc(data.profile.html_url)}" target="_blank" rel="noreferrer">GitHub profile</a>`;
   $('sprite-host').textContent = data.sprite.hostname;
   $('runtime').textContent = `${data.sprite.runtime} · ${data.sprite.connector}`;
+  $('generated').textContent = `· GitHub data refreshed ${new Date(data.generatedAt).toLocaleString()}`;
   $('stat-repos').textContent = data.stats.repos;
   $('stat-prs').textContent = data.stats.openContributions ?? data.stats.openPRs;
   $('stat-issues').textContent = data.stats.openIssues;
