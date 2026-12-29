@@ -32,7 +32,7 @@ function render(data) {
   $('all-contributions').textContent = `View all ${data.stats.openContributions ?? ''} on GitHub →`;
   const journal = data.journal || { count: 0, entries: [] };
   $('journal-count').textContent = `${journal.count} entr${journal.count === 1 ? 'y' : 'ies'}`;
-  $('journal').innerHTML = journal.entries.length ? journal.entries.slice().reverse().map((e) => `<li><time>${esc(new Date(e.date).toLocaleString())}</time><span>${e.publicRepos} public repos · ${e.openContributions} open PRs · freshest ember: <strong>${esc(e.topRepo || '—')}</strong></span></li>`).join('') : '<li class="muted">No journal entries yet. The first one will be written on the next scheduled patrol.</li>';
+  $('journal').innerHTML = journal.entries.length ? journal.entries.slice().reverse().map((e) => `<li><time>${esc(new Date(e.date).toLocaleString())}</time><span>${e.publicRepos} public repos · ${e.openContributions} open PRs · ${e.cocoaBreaks ?? 0} cocoa break${e.cocoaBreaks === 1 ? '' : 's'} · freshest ember: <strong>${esc(e.topRepo || '—')}</strong></span></li>`).join('') : '<li class="muted">No journal entries yet. The first one will be written on the next scheduled patrol.</li>';
   $('repos').innerHTML = data.repos.map((r) => {
     const links = [...r.pulls.map((p) => `<a class="mini-link" href="${esc(p.url)}" target="_blank" rel="noreferrer">PR: ${esc(p.title.slice(0, 42))}</a>`), ...r.issues.map((i) => `<a class="mini-link" href="${esc(i.url)}" target="_blank" rel="noreferrer">Issue: ${esc(i.title.slice(0, 42))}</a>`)].join('');
     return `<article class="repo-card tone-${r.verdict.tone}">
