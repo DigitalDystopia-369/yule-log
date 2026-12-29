@@ -9,6 +9,7 @@ const PORT = Number(process.env.PORT || 8080);
 const CONNECTOR = process.env.GITHUB_CONNECTOR || 'http://sprite.internal/v1/gateway/github/I3oqxlY4EV6e8mC8F1-VUA';
 const CACHE_MS = 60_000;
 const COCOA_FILE = join(os.homedir(), 'yule-cocoa.json');
+const JOURNAL_FILE = join(os.homedir(), 'yule-journal.jsonl');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -32,6 +33,16 @@ async function readCocoa() {
 
 async function writeCocoa(count) {
   await writeFile(COCOA_FILE, JSON.stringify({ count, updatedAt: new Date().toISOString() }), 'utf8');
+}
+
+async function readJournal() {
+  try {
+    const lines = (await readFile(JOURNAL_FILE, 'utf8')).split('\n').filter(Boolean);
+    const entries = lines.slice(-7).map((line) => JSON.parse(line));
+    return { count: lines.length, entries };
+  } catch {
+    return { count: 0, entries: [] };
+  }
 }
 
 async function gh(path) {
@@ -181,8 +192,9 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === '/api/briefing') {
       const data = await buildBriefing();
       const cocoaCount = await readCocoa();
+      const journal = await readJournal();
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
-      res.end(JSON.stringify({ ...data, cocoaCount }));
+      res.end(JSON.stringify({ ...data, cocoaCount, journal }));
       return;
     }
     if (url.pathname === '/api/cocoa' && req.method === 'POST') {
