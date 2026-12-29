@@ -122,7 +122,7 @@ async function buildBriefing() {
     repos,
     events,
     advice: {
-      attention: neediest ? `${neediest.full_name} has the fullest plate: ${neediest.openPRs} open PR${neediest.openPRs === 1 ? '' : 's'} and ${neediest.openIssues} open issue${neediest.openIssues === 1 ? '' : 's'}. Pull up a chair and give it ten minutes.` : 'Everything is quiet by the fire. Nothing needs attention right now.',
+      attention: totalPRs + totalIssues === 0 || !neediest ? 'Everything is quiet by the fire. No open PRs or issues across your recent repositories — a good night to polish a README or take a cocoa break.' : `${neediest.full_name} has the fullest plate: ${neediest.openPRs} open PR${neediest.openPRs === 1 ? '' : 's'} and ${neediest.openIssues} open issue${neediest.openIssues === 1 ? '' : 's'}. Pull up a chair and give it ten minutes.`,
       shipped: freshest ? `The freshest ember is ${freshest.full_name}, last pushed ${daysAgo(freshest.pushed_at).toFixed(1)} day(s) ago. ${freshest.verdict.note}` : 'No recent pushes found.',
       cocoa: nicest ? `${nicest.full_name} is the nicest repo on the hearth today with a Nice-o-meter of ${nicest.niceScore}. Take a cocoa break — you earned it.` : 'Take a cocoa break anyway. It is Hack-mas.',
     },
