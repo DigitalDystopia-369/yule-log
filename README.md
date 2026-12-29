@@ -1,0 +1,40 @@
+# Yule Log 🕯️
+
+A cozy personal GitHub hearth, built for [Fly.io Hack-mas 2026](https://fly.io/hackmas).
+
+Yule Log runs on a Fly.io Sprite and reads your GitHub activity through the **GitHub Sprites connector**. It turns repositories, open PRs, open issues and recent public events into a festive dashboard:
+
+- **The Naughty-or-Nice list** — every repository gets a Nice-o-meter and a verdict (`Nice`, `Nice-ish`, `Needs cocoa`, `Coal watch`).
+- **The Night Before Shipmas** — a timeline of recent public GitHub activity.
+- **Ask the Hearth** — three quick questions answered from your live data: what needs attention, what you shipped, and whether you deserve a cocoa break.
+
+No GitHub token is stored in the Sprite. The connector holds the credential; the app only calls the Sprite gateway.
+
+## Run locally
+
+```sh
+node server.mjs
+```
+
+Then open `http://localhost:8080`. When run outside a Sprite, set `GITHUB_CONNECTOR` to a compatible gateway or mock.
+
+## Deploy on a Sprite
+
+```sh
+fly sprites create hackmas-helper-yule --skip-console
+fly sprites file push -r . hackmas-helper-yule:/home/sprite/yule-log
+fly sprites exec -s hackmas-helper-yule -- bash -lc 'cd /home/sprite/yule-log && nohup node server.mjs > server.log 2>&1 &'
+fly sprites config update hackmas-helper-yule --url-auth public
+```
+
+The app listens on `0.0.0.0:8080`, the Sprite's default HTTP service port.
+
+## Stack
+
+- Node.js 22+ built-ins only (`http`, `fetch`, `fs`), no dependencies.
+- Static single-page UI in `public/` (HTML/CSS/JS).
+- GitHub connector: read-only `read:org,repo` through the Sprite gateway.
+
+## License
+
+MIT

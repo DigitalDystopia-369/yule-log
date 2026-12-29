@@ -1,0 +1,11 @@
+{
+  "name": "yule-log",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A cozy GitHub hearth agent that runs on a Fly.io Sprite and uses the GitHub connector.",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "license": "MIT"
+}

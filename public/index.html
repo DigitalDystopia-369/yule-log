@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yule Log — a cozy GitHub hearth</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">🕯️</span><span>Yule Log</span></a>
+    <div class="top-meta"><span class="pill">Fly.io Sprite</span><span class="pill">GitHub connector</span><span class="pill live"><i></i>Hearth live</span></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A personal agent for the holiday shipping season</p>
+        <h1>Pull up a chair.<br><em>Your code is on the hearth.</em></h1>
+        <p class="lede">Yule Log reads your GitHub activity through a Fly.io Sprites connector, sorts every repository into <strong>nice</strong> or <strong>needs cocoa</strong>, and keeps the fire warm while you ship.</p>
+        <div class="hero-actions">
+          <button id="refresh" class="btn primary">Refresh the hearth</button>
+          <a class="btn ghost" href="#repos">See the Naughty-or-Nice list</a>
+        </div>
+        <p class="tiny">No API keys in the Sprite. The connector holds the GitHub credential; the agent only sees the gateway.</p>
+      </div>
+      <div class="fireplace" aria-label="A cozy fireplace with a Yule log">
+        <div class="mantel">
+          <div class="stocking s1">🍬</div><div class="stocking s2">🎁</div><div class="stocking s3">⭐</div>
+        </div>
+        <div class="hearth">
+          <div class="fire">
+            <span class="flame f1"></span><span class="flame f2"></span><span class="flame f3"></span><span class="flame f4"></span>
+            <span class="spark p1"></span><span class="spark p2"></span><span class="spark p3"></span>
+          </div>
+          <div class="log"><span class="bark"></span><span class="ember"></span></div>
+        </div>
+        <div class="brick-row"></div>
+        <div class="hearth-glow"></div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="dashboard hidden">
+      <div class="welcome">
+        <img id="avatar" alt="" class="avatar">
+        <div><p class="eyebrow">Good evening</p><h2 id="greeting">Loading the hearth…</h2><p id="profile-sub" class="muted"></p></div>
+        <div class="sprite-badge"><span>Running on</span><strong id="sprite-host">a Fly.io Sprite</strong><small id="runtime"></small></div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><span class="stat-icon">🏠</span><b id="stat-repos">—</b><span>repositories by the fire</span></div>
+        <div class="stat"><span class="stat-icon">📬</span><b id="stat-prs">—</b><span>open pull requests</span></div>
+        <div class="stat"><span class="stat-icon">📝</span><b id="stat-issues">—</b><span>open issues</span></div>
+        <div class="stat"><span class="stat-icon">⭐</span><b id="stat-stars">—</b><span>stars on the mantel</span></div>
+      </div>
+
+      <div class="two-col">
+        <section class="panel ask">
+          <div class="panel-head"><span class="panel-icon">☕</span><div><h3>Ask the Hearth</h3><p>Your resident holiday elf has opinions.</p></div></div>
+          <div class="ask-buttons">
+            <button class="chip" data-topic="attention">What needs attention?</button>
+            <button class="chip" data-topic="shipped">What did I ship?</button>
+            <button class="chip" data-topic="cocoa">Should I take a cocoa break?</button>
+          </div>
+          <p id="advice" class="advice">Pick a question and the hearth will answer from your live GitHub data.</p>
+        </section>
+        <section class="panel timeline-panel">
+          <div class="panel-head"><span class="panel-icon">🕯️</span><div><h3>The Night Before Shipmas</h3><p>Recent public GitHub activity, newest first.</p></div></div>
+          <ol id="timeline" class="timeline"></ol>
+        </section>
+      </div>
+
+      <section id="repos-section" class="repos-section">
+        <div class="section-head"><div><p class="eyebrow">Santa's ledger</p><h2>The Naughty-or-Nice list</h2></div><p class="muted">Ranked by a Nice-o-meter built from recency, stars, open PRs and open issues.</p></div>
+        <div id="repos" class="repo-grid"></div>
+      </section>
+    </section>
+
+    <section id="loading" class="loading"><div class="spinner"></div><p>Lighting the fire and reading the GitHub connector…</p></section>
+    <section id="error" class="error hidden"><h2>The fire sputtered.</h2><p id="error-text"></p><button id="retry" class="btn primary">Try again</button></section>
+  </main>
+
+  <footer>
+    <p><strong>Yule Log</strong> · Built for <a href="https://fly.io/hackmas" target="_blank" rel="noreferrer">Fly.io Hack-mas 2026</a> · Runs on a Sprite · Uses the GitHub connector · <a href="https://github.com/DigitalDystopia-369/yule-log" target="_blank" rel="noreferrer">Source</a></p>
+    <p class="tiny">The markets are simulated. The cocoa is real. 🎄</p>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>
