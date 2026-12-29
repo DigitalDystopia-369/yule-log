@@ -7,6 +7,7 @@ Yule Log runs on a Fly.io Sprite and reads your GitHub activity through the **Gi
 - **The Naughty-or-Nice list** — every repository gets a Nice-o-meter and a verdict (`Nice`, `Nice-ish`, `Needs cocoa`, `Coal watch`).
 - **The Night Before Shipmas** — a timeline of recent public GitHub activity.
 - **Ask the Hearth** — three quick questions answered from your live data: what needs attention, what you shipped, and whether you deserve a cocoa break.
+- **A persistent cocoa counter** — the "Take a cocoa break" button writes a small JSON counter to the Sprite's disk, so the total survives sleeps and restarts.
 
 No GitHub token is stored in the Sprite. The connector holds the credential; the app only calls the Sprite gateway.
 
