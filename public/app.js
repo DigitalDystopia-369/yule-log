@@ -72,6 +72,10 @@ $('ugly').addEventListener('click', () => {
   const on = document.body.classList.toggle('ugly');
   $('ugly').textContent = on ? '🕯️ Back to Cozy Mode' : '🧶 Ugly Sweater Mode';
 });
+if (new URLSearchParams(location.search).has('ugly')) {
+  document.body.classList.add('ugly');
+  $('ugly').textContent = '🕯️ Back to Cozy Mode';
+}
 document.querySelectorAll('.chip').forEach((chip) => {
   chip.addEventListener('click', async () => {
     document.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
