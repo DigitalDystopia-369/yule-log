@@ -57,6 +57,10 @@ async function load() {
 
 $('refresh').addEventListener('click', load);
 $('retry').addEventListener('click', load);
+$('ugly').addEventListener('click', () => {
+  const on = document.body.classList.toggle('ugly');
+  $('ugly').textContent = on ? '🕯️ Back to Cozy Mode' : '🧶 Ugly Sweater Mode';
+});
 document.querySelectorAll('.chip').forEach((chip) => {
   chip.addEventListener('click', async () => {
     document.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));

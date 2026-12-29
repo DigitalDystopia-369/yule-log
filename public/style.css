@@ -15,6 +15,28 @@ a{color:var(--gold-2)}
 .top-meta{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
 .pill{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:.3rem .7rem;font-size:.72rem;color:var(--cream);white-space:nowrap}
 .pill.live i{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--mint);margin-right:.35rem;box-shadow:0 0 8px var(--mint)}
+.ugly-toggle{cursor:pointer;font:inherit;color:var(--gold-2);border-color:rgba(232,180,90,.45);background:rgba(232,180,90,.08)}
+.ugly-toggle:hover{background:rgba(232,180,90,.2)}
+body.ugly{background:repeating-linear-gradient(45deg,#b30000 0 42px,#008a5a 42px 84px,#ffd700 84px 126px,#7a1fa2 126px 168px);font-family:"Comic Sans MS","Comic Sans",cursive}
+body.ugly .snow{opacity:.9;animation-duration:5s}
+body.ugly .topbar{background:rgba(0,0,0,.35);border-bottom:4px dotted #00ff6a}
+body.ugly .brand{color:#ffe600;text-shadow:2px 2px 0 #ff00c8,4px 4px 0 #000;font-family:"Comic Sans MS",cursive}
+body.ugly .hero h1{font-family:"Comic Sans MS",cursive;color:#ffe600;text-shadow:3px 3px 0 #ff00c8,6px 6px 0 #00a86b;letter-spacing:0}
+body.ugly .hero h1 em{color:#ff7b00;text-shadow:2px 2px 0 #000}
+body.ugly .lede,body.ugly .tiny,body.ugly .muted{color:#fff}
+body.ugly .panel,body.ugly .repo-card,body.ugly .stat,body.ugly .welcome{background:repeating-linear-gradient(135deg,#ff00c8 0 18px,#00e5ff 18px 36px);border:4px dashed #ffe600;box-shadow:6px 6px 0 #000}
+body.ugly .panel h3,body.ugly .panel p,body.ugly .stat span,body.ugly .repo-desc,body.ugly .repo-meta,body.ugly .repo-note,body.ugly .advice,body.ugly .timeline strong,body.ugly .timeline small,body.ugly .timeline time,body.ugly .welcome h2,body.ugly .welcome p{color:#fff;text-shadow:1px 1px 0 #000}
+body.ugly .stat b{color:#ffe600;text-shadow:2px 2px 0 #000}
+body.ugly .repo-card:before{width:10px;background:repeating-linear-gradient(180deg,#ffe600 0 12px,#ff00c8 12px 24px)}
+body.ugly .repo-name{color:#ffe600;text-decoration:underline wavy #00ff6a}
+body.ugly .verdict{background:#000!important;color:#00ff6a!important;border:2px solid #ffe600!important}
+body.ugly .chip,body.ugly .btn.primary{background:#ffe600;color:#000;border:3px solid #ff00c8;font-weight:900}
+body.ugly .btn.ghost{background:#00e5ff;color:#000;border:3px solid #000}
+body.ugly .advice{background:#000;border-left:6px solid #00ff6a}
+body.ugly .fireplace{filter:hue-rotate(105deg) saturate(1.8) contrast(1.1)}
+body.ugly .stocking{animation:wiggle .7s ease-in-out infinite alternate}
+body.ugly footer{border-top:4px dotted #ffe600;color:#fff}
+@keyframes wiggle{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 main{max-width:1400px;margin:0 auto;padding:0 clamp(1rem,4vw,4rem) 3rem;position:relative;z-index:2}
 .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.5rem,5vw,5rem);align-items:center;min-height:70vh;padding:2rem 0 3rem}
 .hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.6rem,5.3vw,5.2rem);line-height:1.02;letter-spacing:-.03em;margin:.2rem 0 1.2rem;font-weight:700}
