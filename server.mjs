@@ -197,6 +197,7 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     if (url.pathname === '/api/briefing') {
+      if (url.searchParams.has('fresh')) cache = { at: 0, data: null };
       const data = await buildBriefing();
       const cocoaCount = await readCocoa();
       const journal = await readJournal();

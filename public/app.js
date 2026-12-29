@@ -47,12 +47,12 @@ function render(data) {
   document.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
 }
 
-async function load() {
+async function load(fresh = false) {
   $('loading').classList.remove('hidden');
   $('error').classList.add('hidden');
   $('dashboard').classList.add('hidden');
   try {
-    const res = await fetch('/api/briefing', { cache: 'no-store' });
+    const res = await fetch(`/api/briefing${fresh ? '?fresh=1' : ''}`, { cache: 'no-store' });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
     render(data);
@@ -63,8 +63,8 @@ async function load() {
   }
 }
 
-$('refresh').addEventListener('click', load);
-$('retry').addEventListener('click', load);
+$('refresh').addEventListener('click', () => load(true));
+$('retry').addEventListener('click', () => load(true));
 $('cocoa').addEventListener('click', async () => {
   try {
     const res = await fetch('/api/cocoa', { method: 'POST' });
