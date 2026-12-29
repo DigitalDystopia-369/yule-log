@@ -23,6 +23,7 @@ let cache = { at: 0, data: null };
 async function gh(path) {
   const res = await fetch(`${CONNECTOR}${path}`, {
     headers: { accept: 'application/vnd.github+json', 'user-agent': 'yule-log-hackmas' },
+    signal: AbortSignal.timeout(20_000),
   });
   if (!res.ok) throw new Error(`GitHub connector ${path} -> ${res.status}`);
   return res.json();

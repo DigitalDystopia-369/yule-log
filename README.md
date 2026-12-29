@@ -23,11 +23,12 @@ Then open `http://localhost:8080`. When run outside a Sprite, set `GITHUB_CONNEC
 ```sh
 fly sprites create hackmas-helper-yule --skip-console
 fly sprites file push -r . hackmas-helper-yule:/home/sprite/yule-log
-fly sprites exec -s hackmas-helper-yule -- bash -lc 'cd /home/sprite/yule-log && nohup node server.mjs > server.log 2>&1 &'
+fly sprites exec -s hackmas-helper-yule -- bash -lc 'cd /home/sprite && nohup node /home/sprite/yule-log/server.mjs > /home/sprite/yule.log 2>&1 &'
 fly sprites config update hackmas-helper-yule --url-auth public
 ```
 
 The app listens on `0.0.0.0:8080`, the Sprite's default HTTP service port.
+The Sprite name must start with `hackmas-helper` so the organization's GitHub connector policy lets it use the connector.
 
 ## Stack
 
