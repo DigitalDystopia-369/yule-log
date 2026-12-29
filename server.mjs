@@ -85,8 +85,9 @@ async function buildBriefing() {
   if (cache.data && Date.now() - cache.at < CACHE_MS) return cache.data;
   const user = await gh('/user');
   const reposRaw = await gh('/user/repos?sort=updated&per_page=8&affiliation=owner');
-  const [eventsRaw, repos] = await Promise.all([
+  const [eventsRaw, openPRsRaw, repos] = await Promise.all([
     gh(`/users/${user.login}/events/public?per_page=30`).catch(() => []),
+    gh(`/search/issues?q=${encodeURIComponent(`author:${user.login} is:pr is:open`)}&per_page=12&sort=updated`).catch(() => ({ items: [], total_count: 0 })),
     Promise.all(reposRaw.slice(0, 8).map(async (r) => {
       let pulls = [], issues = [];
       try {
@@ -122,6 +123,15 @@ async function buildBriefing() {
     })),
   ]);
   const events = eventsRaw.slice(0, 10).map((e) => ({ ...eventLine(e), time: e.created_at, type: e.type }));
+  const openContributions = (openPRsRaw.items || []).map((p) => ({
+    title: p.title,
+    number: p.number,
+    repo: (p.repository_url || '').split('/repos/')[1] || 'unknown/repo',
+    url: p.html_url,
+    updated_at: p.updated_at,
+    comments: p.comments || 0,
+    draft: Boolean(p.draft),
+  }));
   const totalPRs = repos.reduce((s, r) => s + r.openPRs, 0);
   const totalIssues = repos.reduce((s, r) => s + r.openIssues, 0);
   const totalStars = repos.reduce((s, r) => s + r.stars, 0);
@@ -132,9 +142,10 @@ async function buildBriefing() {
     profile: { login: user.login, name: user.name || user.login, avatar_url: user.avatar_url, html_url: user.html_url, public_repos: user.public_repos || reposRaw.length },
     generatedAt: new Date().toISOString(),
     sprite: { hostname: os.hostname(), runtime: `Node ${process.version}`, connector: 'GitHub (read-only via Sprites connector)' },
-    stats: { repos: user.public_repos || reposRaw.length, shown: repos.length, openPRs: totalPRs, openIssues: totalIssues, stars: totalStars, events: events.length },
+    stats: { repos: user.public_repos || reposRaw.length, shown: repos.length, openPRs: totalPRs, openIssues: totalIssues, openContributions: openPRsRaw.total_count || openContributions.length, stars: totalStars, events: events.length },
     repos,
     events,
+    openContributions,
     advice: {
       attention: totalPRs + totalIssues === 0 || !neediest ? 'Everything is quiet by the fire. No open PRs or issues across your recent repositories — a good night to polish a README or take a cocoa break.' : `${neediest.full_name} has the fullest plate: ${neediest.openPRs} open PR${neediest.openPRs === 1 ? '' : 's'} and ${neediest.openIssues} open issue${neediest.openIssues === 1 ? '' : 's'}. Pull up a chair and give it ten minutes.`,
       shipped: freshest ? `The freshest ember is ${freshest.full_name}, last pushed ${daysAgo(freshest.pushed_at).toFixed(1)} day(s) ago. ${freshest.verdict.note}` : 'No recent pushes found.',

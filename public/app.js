@@ -20,12 +20,13 @@ function render(data) {
   $('sprite-host').textContent = data.sprite.hostname;
   $('runtime').textContent = `${data.sprite.runtime} · ${data.sprite.connector}`;
   $('stat-repos').textContent = data.stats.repos;
-  $('stat-prs').textContent = data.stats.openPRs;
+  $('stat-prs').textContent = data.stats.openContributions ?? data.stats.openPRs;
   $('stat-issues').textContent = data.stats.openIssues;
   $('stat-stars').textContent = data.stats.stars;
   $('cocoa-count').textContent = data.cocoaCount || 0;
   $('advice').textContent = data.advice.attention;
   $('timeline').innerHTML = data.events.length ? data.events.map((e) => `<li><span class="t-icon">${e.icon}</span><div><strong>${esc(e.title)}</strong><small>${esc(e.detail)}</small></div><time>${esc(timeAgo(e.time))}</time></li>`).join('') : '<li><span class="t-icon">🕯️</span><div><strong>No recent public activity.</strong><small>The hearth is quiet tonight.</small></div></li>';
+  $('contributions').innerHTML = (data.openContributions || []).length ? data.openContributions.map((p) => `<a class="contrib-card" href="${esc(p.url)}" target="_blank" rel="noreferrer"><span class="contrib-repo">${esc(p.repo)} #${p.number}</span><strong>${esc(p.title)}</strong><small>${p.comments} comment${p.comments === 1 ? '' : 's'} · updated ${esc(timeAgo(p.updated_at))}${p.draft ? ' · draft' : ''}</small></a>`).join('') : '<p class="muted">No open authored pull requests right now. A rare quiet night.</p>';
   $('repos').innerHTML = data.repos.map((r) => {
     const links = [...r.pulls.map((p) => `<a class="mini-link" href="${esc(p.url)}" target="_blank" rel="noreferrer">PR: ${esc(p.title.slice(0, 42))}</a>`), ...r.issues.map((i) => `<a class="mini-link" href="${esc(i.url)}" target="_blank" rel="noreferrer">Issue: ${esc(i.title.slice(0, 42))}</a>`)].join('');
     return `<article class="repo-card tone-${r.verdict.tone}">
