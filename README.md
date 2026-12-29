@@ -2,6 +2,15 @@
 
 A cozy personal GitHub hearth, built for [Fly.io Hack-mas 2026](https://fly.io/hackmas).
 
+## Hack-mas submission
+
+- **Live demo:** https://hackmas-helper-yule-cal6q.sprites.app
+- **Ugly Sweater Mode:** https://hackmas-helper-yule-cal6q.sprites.app/?ugly=1
+- **Sprite:** `hackmas-helper-yule` (Fly.io, public URL)
+- **Connector:** GitHub Sprites connector (`read:org,repo`, read-only)
+- **Bluesky:** https://bsky.app/profile/yulelog-hackmas.snrd.social/post/3n5rqrwcl3227
+- **Ugly Sweater post:** https://bsky.app/profile/yulelog-hackmas.snrd.social/post/3n5rt5lzmuk27
+
 Yule Log runs on a Fly.io Sprite and reads your GitHub activity through the **GitHub Sprites connector**. It turns repositories, open PRs, open issues and recent public events into a festive dashboard:
 
 - **The Naughty-or-Nice list** — every repository gets a Nice-o-meter and a verdict (`Nice`, `Nice-ish`, `Needs cocoa`, `Coal watch`).
